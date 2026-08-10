@@ -277,6 +277,10 @@ The spa controller subscribes to `<baseTopic>/set/#` and will process any proper
 :::
 
 ::: warning
+The payload format for `lights_color` changed in v2. See [Light Color](#light-color) before migrating.
+:::
+
+::: warning
 Only the exact property names listed below are handled. Anything else is logged as `Unhandled property` and ignored.
 :::
 
@@ -297,7 +301,7 @@ Every property accepted on `<baseTopic>/set/<property>`, verified against the v2
 | `lights_effect` | `White`, `Color`, `Fade`, `Step`, `Party` | |
 | `lights_brightness` | `1`–`5` | |
 | `lights_speed` <Badge type="tip" text="v2" /> | `1`–`5` | Effect cycle speed |
-| `lights_color` | `{ "h": 180, "s": 100 }` | Hue snaps to 15° steps (`0`–`360`) |
+| `lights_color` | `180,100` | **Format changed in v2.** Hue snaps to 15° steps (`0`–`360`) |
 | `heatpump_mode` | `Auto`, `Heat`, `Cool`, `Off` | |
 | `heatpump_auxheat` | `ON` / `OFF` | |
 | `status_spaMode` | `NORM`, `ECON`, `AWAY`, `WEEK` | |
@@ -405,8 +409,9 @@ Set how quickly the lighting effect cycles.
 Set the color of the spa lights using hue and saturation values. Send a JSON object with `h` (hue) and `s` (saturation). This allows for custom color selection to match your preference or theme.
 
 - **Topic:** `<baseTopic>/set/lights_color`
-- **Payload:** `{ "h": 180, "s": 100 }` (JSON)
-- **Notes:** Hue is snapped to the nearest 15° step between `0` and `360`.
+- **Payload (v2):** `180,100` — a comma-separated `hue,saturation` pair, where hue is `0`–`360` and saturation is `0`–`100`. This matches the Home Assistant MQTT light `hs_command_topic` format.
+- **Payload (v1.x):** `{ "h": 1485, "s": 100 }` (JSON, with hue in tenths of a degree)
+- **Notes:** In v2 the hue is snapped down to the nearest 15° step. Only the portion before the comma is read as hue, so the JSON payload used by v1.x is **not** accepted by v2.
 
 ### Spa Mode
 
