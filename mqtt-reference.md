@@ -41,7 +41,7 @@ The MQTT base topic changed in eSpa **v2.0.2-beta**. Firmware v1.x published und
 **Finding your identifier:**
 
 - **v1.x** — the spa serial number (e.g. `2449XXXX-2449XXXX`), shown in the eSpa web interface. See the [getting started guide](/getting-started).
-- **v2** — the device ID, a 12-character uppercase hex string derived from the ESP32's MAC address (e.g. `54C7F4FEFF0A`). It is logged at boot as `MQTT base topic is eSpa/<deviceId>/`, and is the quickest to discover by subscribing to `eSpa/#`.
+- **v2** — the device ID, a 12-character uppercase hex string derived from the ESP32's MAC address (e.g. `54C7F4FEFF0A`). The easiest way to find it is to subscribe to `eSpa/#` on your broker and look at the topics that arrive. It is also the client ID the spa uses to connect, so it appears in most brokers' client lists, and is written to the debug log at boot as `MQTT base topic is eSpa/<deviceId>/`.
 
 ::: tip Reading the rest of this page
 Every topic below is written as `<baseTopic>/…`. Substitute the base topic for **your** firmware:
@@ -65,6 +65,7 @@ mosquitto_pub -h <broker> -t 'sn_esp32/<spaSerialNumber>/available' -r -n
 - **Topic:** `<baseTopic>/status`
 - **Description:** Publishes a JSON object with the current spa status. The structure includes all relevant properties, such as temperatures, power, pumps, blower, lights, timers, heat pump, controller info, firmware, and more. See below for a real-world example and field descriptions.
 - **Publishing:** Sent on change (the firmware publishes from the spa interface update callback), plus once when the spa and broker first connect. In practice this is roughly once a minute on an idle spa.
+- **Retained:** No. A client that subscribes has to wait for the next update before it sees any data, so don't expect an immediate value on connect.
 
 **Example Payload (v1.x):**
 
@@ -244,14 +245,14 @@ v2 keeps the same overall shape and adds several sections. Additions are marked 
 - `power.vmax`, `power.clmt`, `power.heatElementCurrent` — current limit settings and heat element current draw.
 - `powerSave` — `level`, `begin`, `end`.
 - `filtration.wclnTime` — water clean cycle start time. The rest of `filtration` was already present in v1.
-- `eSpa.model` reports the v2 hardware (e.g. `espa-v2`) rather than `spa-control-pcb`.
+- `status.datetime` and `status.dayOfWeek` are unchanged, but note the controller's clock drifts and may need resetting.
 
 **Field Descriptions:**
 
 - `temperatures`: Set point, water, heater, case, heat pump ambient/condensor.
 - `power`: Voltage, current, power and total energy. v2 adds `vmax`, `clmt` and `heatElementCurrent`.
 - `status`: Heating/ozone active, spa state/mode, controller, firmware, serial, initialisation, MQTT, date/time, day of week.
-- `eSpa`: Model and update info.
+- `eSpa`: `model` is the hardware/build variant the firmware was compiled for — `espa-v1`, `espa-v2` or `esp32dev` on current builds, and `spa-control-pcb` on older ones. `update.installed_version` is the firmware version.
 - `heatpump`: Mode and aux heat.
 - `pumps`: Each pump has installed status, speed type, possible states, current state, and speed.
 - `blower`: State, mode, speed.
@@ -261,6 +262,10 @@ v2 keeps the same overall shape and adds several sections. Additions are marked 
 - `lockmode`: Current control panel lock state.
 - `powerSave` <Badge type="tip" text="v2 only" />: Level, begin and end times.
 
+::: tip Detecting which firmware you are talking to
+Use `eSpa.update.installed_version` (for example `v2.0.2-beta`) to decide which topic structure applies. Do **not** use `eSpa.model` — that reports the board variant it was built for, and an `espa-v2` board can still be running v1.x firmware.
+:::
+
 ::: warning Malformed times in v2.0.2-beta
 The 2.0.2-beta firmware sometimes reports times with an out-of-range minute component, such as `22:155`, `09:161` or `20:100`. This affects `sleepTimers.*.begin` / `.end`, `powerSave.begin` / `.end` and `filtration.wclnTime`. Validate these against `HH:MM` before using them, rather than assuming they always parse.
 :::
@@ -269,7 +274,8 @@ The 2.0.2-beta firmware sometimes reports times with an out-of-range minute comp
 
 - **Topic:** `<baseTopic>/rfResponse`
 - **Description:** The raw, unparsed status string returned by the SpaNET controller over the serial link, published alongside each status update. Useful for debugging, for accessing registers eSpa does not yet decode, and for reporting issues.
-- **Payload:** A multi-line `RF:` block containing the `,R2,` through `,RG,` register rows, comma-delimited.
+- **Payload:** A multi-line `RF:` block of comma-delimited register rows, from `,R2,` to `,RG,`. Not every letter is used — the controller emits `R2`–`R7`, `R9`, `RA`–`RC`, and `RE`–`RG`.
+- **Retained:** No.
 
 ```
 RF:
@@ -313,7 +319,7 @@ Only these exact property names are handled. Anything else is logged as `Unhandl
 | `status_spaMode` | `NORM`, `ECON`, `AWAY`, `WEEK` | |
 | `status_datetime` | `2025-08-15 20:50:10` | |
 | `status_dayOfWeek` | `Friday` | |
-| `sleepTimers_N_state` | `Off`, `Everyday`, `Weekends`, `Weekdays`, or a day name | `N` = 1 or 2. Note the `Thuesday` firmware typo below |
+| `sleepTimers_N_state` | `Off`, `Everyday`, `Weekends`, `Weekdays`, or a day name | `N` = 1 or 2 |
 | `sleepTimers_N_begin` | `22:00` | |
 | `sleepTimers_N_end` | `07:00` | |
 | `powerSave_level` <Badge type="tip" text="v2" /> | `Off`, `Low`, `High` | |
@@ -439,15 +445,7 @@ Change the operating mode of the spa, such as Normal, Away, or other supported m
 Set the state of a sleep timer (e.g., Everyday, Off) for automatic scheduling of spa operation. Each timer can be configured independently to automate when the spa is active or in sleep mode.
 
 - **Topic:** `<baseTopic>/set/sleepTimers_N_state` (where `N` is the timer number, e.g., `sleepTimers_1_state`, `sleepTimers_2_state`)
-- **Payload:** `Off`, `Everyday`, `Weekends`, `Weekdays`, or one of the individual days listed below
-
-::: warning Thursday is spelled `Thuesday`
-The firmware has a typo in its list of day names, so the individual days it accepts are:
-
-`Monday`, `Tuesday`, `Wednesday`, **`Thuesday`** (this is Thursday), `Friday`, `Saturday`, `Sunday`
-
-Sending `Thursday` will simply be ignored. Note this affects the sleep timers only — `status_dayOfWeek` uses a separate list that spells `Thursday` correctly.
-:::
+- **Payload:** `Off`, `Everyday`, `Weekends`, `Weekdays`, or a single day name (`Monday`–`Sunday`)
 - **Notes:** Most spas have two sleep timers. You can control each timer individually by publishing to its corresponding topic. If a timer is not present, commands to its topic will be ignored.
 
 ### Sleep Timer Begin/End
