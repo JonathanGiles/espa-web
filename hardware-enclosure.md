@@ -170,7 +170,7 @@ Go with the **long (recommended)** version. The **short** variant only saves a s
 
 Two types of screw are used, one for the lid and one for the PCB:
 
-* **Lid:** **M2 countersunk screws, 10mm length.** These thread tightly into the lid holes (which measure approximately 1.9mm) and hold the lid securely closed.
+* **Lid:** **M2 countersunk screws, 10mm length.** These pass through the lid and cut their own thread into the ⌀1.6mm pilot holes in the case's four corner posts, holding the lid securely closed.
 * **PCB mounting:** **M2 pan head screws, 5mm length.** These secure the PCB to the standoff inside the case.
 
 ::: warning PCB screw: use pan head, not countersunk
@@ -179,6 +179,6 @@ For the PCB, use a **pan head** screw and do **not** exceed **5mm** length. A pa
 
 ## Wall Mounting
 
-The case has two external mounting bosses (one at each end) with ⌀3.7mm clearance holes for fixing the enclosure to a wall or backboard.
+The case has two external mounting tabs (one at each end), joined to the case wall along their full width, with ⌀3.7mm clearance holes for fixing the enclosure to a wall or backboard.
 
-* **Wall screws:** **#6 (⌀3.5mm) × 16mm pan-head wood screws.** The ⌀3.7mm holes are clearance holes, so the screw passes through the boss and threads directly into the wall or timber behind it. A pan head sits flush against the top of the boss and clamps the case down securely.
+* **Wall screws:** **#6 (⌀3.5mm) × 16mm pan-head wood screws.** The ⌀3.7mm holes are clearance holes, so the screw passes through the tab and threads directly into the wall or timber behind it. A pan head sits flush against the top of the tab and clamps the case down securely.
