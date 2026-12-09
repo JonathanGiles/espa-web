@@ -164,7 +164,8 @@ Go with the **long (recommended)** version. The **short** variant only saves a s
 * **Material:** PETG or ASA recommended for heat resistance, as the enclosure will be located near your spa pool equipment. PLA may warp over time in warm environments.
 * **Layer height:** 0.2mm works well for a balance of speed and quality.
 * **Infill:** 15–20% is sufficient for structural integrity.
-* **Supports:** Not typically required, but check your slicer preview.
+* **Orientation:** Print the case open side up, and flip the lid so its flat top sits on the build plate. The lid files are saved in assembled orientation, so the lid will load the wrong way up until you flip it.
+* **Supports:** Not required in this orientation. The undersides of the case rim and the lid's drip lip are angled at 45° so they print cleanly without supports.
 
 ## Assembly
 
