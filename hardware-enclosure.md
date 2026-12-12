@@ -155,7 +155,7 @@ The following files are available for download. Each variant needs its **case an
 | <a href="/downloads/espa-case-short.stl" download>espa-case-short.stl</a> | **Case — short.** A more compact build, 15&nbsp;mm shorter than the recommended version. |
 | <a href="/downloads/espa-lid-short.stl" download>espa-lid-short.stl</a> | **Lid — short.** Matches the short case. |
 | <a href="/downloads/espa-case-long-clip.stl" download>espa-case-long-clip.stl</a> | **Case — long, screwless variant (experimental).** Same as the long case, plus a rim notch and latch recess for the clip-on lid, and lips and snap clips that hold the PCB without a screw. The standard screw lid also fits it. |
-| <a href="/downloads/espa-lid-long-clip.stl" download>espa-lid-long-clip.stl</a> | **Lid — long, clip-on (experimental).** Screwless lid for the clip variant case: hooks under the rim at the cable end and a snap latch at the other end. |
+| <a href="/downloads/espa-lid-long-clip.stl" download>espa-lid-long-clip.stl</a> | **Lid — long, clip-on (experimental).** Screwless lid for the clip variant case: hooks under the rim at the antenna end and a snap latch at the cable end. |
 
 ::: tip Which one should I print?
 Go with the **long (recommended)** version. The **short** variant only saves a small amount of resin and print time, and its tighter connector end leaves less room for the RJ45 plug — choose it only if you specifically want the most compact enclosure.
@@ -183,7 +183,7 @@ For the PCB, use a **pan head** screw and do **not** exceed **5mm** length. A pa
 ::: details Screwless variant (experimental)
 The **long clip** variant needs no screws at all.
 
-* **Lid:** two hooks and a snap latch replace the four lid screws. To fit it, tilt the lid, hook the cable end under the case rim, then press the other end down until the latch clicks into place. To remove it, pull the small lip at the bottom of the latch arm outward and lift that end. The latch arm flexes only slightly, so PETG, PLA and resin all work. The notch for the latch makes that end slightly less splash-resistant than the screwed lid.
+* **Lid:** two hooks and a snap latch replace the four lid screws. To fit it, tilt the lid, hook the antenna end (the end opposite the cable) under the case rim, then press the cable end down until the latch clicks into place. To remove it, pull the small lip at the bottom of the latch arm outward and lift that end. The latch arm flexes only slightly, so PETG, PLA and resin all work. Mount the enclosure with the cable end pointing down: the latch is then at the bottom, where its slots face downward, and the top seam stays covered by the unbroken drip lip.
 * **PCB:** tilt the board slightly and slide its antenna end (the end opposite the RJ45 socket) under the two small lips on the case end wall. Then press the RJ45 end down until the two small clips snap over the board edge. To remove it, push both clips back toward the RJ45 end and lift. The clips are designed for a standard 1.6mm board. They are thin, so print this case in PETG or PLA rather than brittle resin. The PCB standoff is kept, so you can still add the M2 pan head screw if you want.
 
 This variant has not yet been test-printed.
