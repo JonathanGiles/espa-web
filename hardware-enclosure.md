@@ -14,11 +14,14 @@ head:
 
 A custom 3D printable enclosure is available for the eSpa Mini, designed to protect your PCB and provide a clean, finished look when installed in your spa pool cabinet.
 
-The enclosure comes in two variants that are identical apart from length: a **long** version (recommended) and a slightly more **compact short** version. Both share the same water-resistant drip-lip lid, two-point wall mounting, and eSpa.diy mark.
+There are two designs, sharing the same case body, water-resistant drip-lip lid, and two-point wall mounting:
 
-## Photos
+* **Screw design (recommended)** — the lid is fixed with four small screws, and the PCB is held by a single screw. Proven and secure.
+* **Screwless design (experimental)** — the lid clips on and the PCB snaps into place, so no screws are needed apart from the wall mounting.
 
-Click any thumbnail to view the full-size image.
+## Renders
+
+Click any thumbnail to view the full-size image. The lid is shown in orange and the case in white, but you can print them in any colour you like.
 
 <style>
 .enclosure-gallery {
@@ -99,25 +102,33 @@ Click any thumbnail to view the full-size image.
 </style>
 
 <div class="enclosure-gallery">
-  <div class="thumb" onclick="openLightbox('/images/enclosure/side-view-closed-lid.jpg', 'Side view (closed)')">
-    <img src="/images/enclosure/side-view-closed-lid.jpg" alt="Side view with closed lid" />
-    <div class="caption">Side view (closed)</div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screw-assembled.jpg', 'Screw design — assembled')">
+    <img src="/images/enclosure/screw-assembled.jpg" alt="Screw design, assembled, with the lid fixed by four corner screws" loading="lazy" />
+    <div class="caption">Screw design — assembled</div>
   </div>
-  <div class="thumb" onclick="openLightbox('/images/enclosure/top-angle-view-closed-lid.jpg', 'Top angle (closed)')">
-    <img src="/images/enclosure/top-angle-view-closed-lid.jpg" alt="Top angle view with closed lid" />
-    <div class="caption">Top angle (closed)</div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screw-exploded.jpg', 'Screw design — exploded')">
+    <img src="/images/enclosure/screw-exploded.jpg" alt="Exploded view of the screw design showing lid, screws, PCB and case" loading="lazy" />
+    <div class="caption">Screw design — exploded</div>
   </div>
-  <div class="thumb" onclick="openLightbox('/images/enclosure/top-angle-view-open-lid.jpg', 'Top angle (open)')">
-    <img src="/images/enclosure/top-angle-view-open-lid.jpg" alt="Top angle view with open lid" />
-    <div class="caption">Top angle (open)</div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/pcb-in-case.jpg', 'PCB fitted in the case')">
+    <img src="/images/enclosure/pcb-in-case.jpg" alt="eSpa Mini v2 PCB fitted inside the case, with the lid removed" loading="lazy" />
+    <div class="caption">PCB fitted in the case</div>
   </div>
-  <div class="thumb" onclick="openLightbox('/images/enclosure/top-view-closed-lid.jpg', 'Top view (closed)')">
-    <img src="/images/enclosure/top-view-closed-lid.jpg" alt="Top view with closed lid" />
-    <div class="caption">Top view (closed)</div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-assembled.jpg', 'Screwless design — assembled')">
+    <img src="/images/enclosure/screwless-assembled.jpg" alt="Screwless design, assembled, with the clip-on lid" loading="lazy" />
+    <div class="caption">Screwless design — assembled</div>
   </div>
-  <div class="thumb" onclick="openLightbox('/images/enclosure/top-view-open-lid.jpg', 'Top view (open)')">
-    <img src="/images/enclosure/top-view-open-lid.jpg" alt="Top view with open lid" />
-    <div class="caption">Top view (open)</div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-exploded.jpg', 'Screwless design — exploded')">
+    <img src="/images/enclosure/screwless-exploded.jpg" alt="Exploded view of the screwless design showing clip lid, PCB and case" loading="lazy" />
+    <div class="caption">Screwless design — exploded</div>
+  </div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-latch.jpg', 'Screwless lid latch (cable end)')">
+    <img src="/images/enclosure/screwless-latch.jpg" alt="Close-up of the clip-on lid snap latch at the cable end" loading="lazy" />
+    <div class="caption">Screwless lid latch (cable end)</div>
+  </div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-pcb-clips.jpg', 'Screwless PCB lips and snap clips')">
+    <img src="/images/enclosure/screwless-pcb-clips.jpg" alt="Inside the screwless case, showing the end-wall lips and snap clips that hold the PCB" loading="lazy" />
+    <div class="caption">Screwless PCB lips and snap clips</div>
   </div>
 </div>
 
@@ -146,19 +157,17 @@ if (typeof window !== 'undefined') {
 
 ## Downloads
 
-The following files are available for download. Each variant needs its **case and its matching lid** — long lids fit long cases, and short lids fit short cases. Most people should choose the **long (recommended)** version.
+Each design needs its **case and its matching lid**. Most people should choose the **screw design**.
 
 | File | Description |
 |------|-------------|
-| <a href="/downloads/espa-case-long.stl" download>espa-case-long.stl</a> | **Case — long (recommended).** Full-length body, with extra clearance at the connector end so the RJ45 plug sits fully inside the case. |
-| <a href="/downloads/espa-lid-long.stl" download>espa-lid-long.stl</a> | **Lid — long (recommended).** Matches the long case. |
-| <a href="/downloads/espa-case-short.stl" download>espa-case-short.stl</a> | **Case — short.** A more compact build, 15&nbsp;mm shorter than the recommended version. |
-| <a href="/downloads/espa-lid-short.stl" download>espa-lid-short.stl</a> | **Lid — short.** Matches the short case. |
-| <a href="/downloads/espa-case-long-clip.stl" download>espa-case-long-clip.stl</a> | **Case — long, screwless variant (experimental).** Same as the long case, plus a rim notch and latch recess for the clip-on lid, and lips and snap clips that hold the PCB without a screw. The standard screw lid also fits it. |
-| <a href="/downloads/espa-lid-long-clip.stl" download>espa-lid-long-clip.stl</a> | **Lid — long, clip-on (experimental).** Screwless lid for the clip variant case: hooks under the rim at the antenna end and a snap latch at the cable end. |
+| <a href="/downloads/espa-case-long.stl" download>espa-case-long.stl</a> | **Case — screw design (recommended).** Four corner posts with pilot holes for the lid screws, and a standoff for the PCB screw. |
+| <a href="/downloads/espa-lid-long.stl" download>espa-lid-long.stl</a> | **Lid — screw design (recommended).** Fixed with four M2 countersunk screws. |
+| <a href="/downloads/espa-case-long-clip.stl" download>espa-case-long-clip.stl</a> | **Case — screwless design (experimental).** Same body as the screw case, plus a rim notch and latch recess for the clip-on lid, and lips and snap clips that hold the PCB without a screw. The screw lid also fits it. |
+| <a href="/downloads/espa-lid-long-clip.stl" download>espa-lid-long-clip.stl</a> | **Lid — screwless design (experimental).** Clip-on lid: hooks under the rim at the antenna end and a snap latch at the cable end. |
 
-::: tip Which one should I print?
-Go with the **long (recommended)** version. The **short** variant only saves a small amount of resin and print time, and its tighter connector end leaves less room for the RJ45 plug — choose it only if you specifically want the most compact enclosure.
+::: tip Which design should I print?
+Choose the **screw design** unless you specifically want a tool-free enclosure. The **screwless design** is easier to open and close, but it has not yet been test-printed, so treat it as experimental. If you're unsure, print the screwless case: it also accepts the screw lid and the PCB screw, so you can fall back to screws if the clips don't suit you.
 :::
 
 ## Printing Recommendations
@@ -171,6 +180,8 @@ Go with the **long (recommended)** version. The **short** variant only saves a s
 
 ## Assembly
 
+### Screw design
+
 Two types of screw are used, one for the lid and one for the PCB:
 
 * **Lid:** **M2 countersunk screws, 10mm length.** These pass through the lid and cut their own thread into the ⌀1.6mm pilot holes in the case's four corner posts, holding the lid securely closed.
@@ -180,13 +191,15 @@ Two types of screw are used, one for the lid and one for the PCB:
 For the PCB, use a **pan head** screw and do **not** exceed **5mm** length. A pan head bottoms out flat on top of the PCB, so it can't pull in any deeper. A countersunk head keeps wedging in as you tighten, and a longer screw can drive straight through the thin floor and out the bottom of the case.
 :::
 
-::: details Screwless variant (experimental)
-The **long clip** variant needs no screws at all.
+### Screwless design (experimental)
+
+The screwless design needs no screws for the lid or the PCB.
 
 * **Lid:** two hooks and a snap latch replace the four lid screws. To fit it, tilt the lid, hook the antenna end (the end opposite the cable) under the case rim, then press the cable end down until the latch clicks into place. To remove it, pull the small lip at the bottom of the latch arm outward and lift that end. The latch arm flexes only slightly, so PETG, PLA and resin all work. Mount the enclosure with the cable end pointing down: the latch is then at the bottom, where its slots face downward, and the top seam stays covered by the unbroken drip lip.
 * **PCB:** tilt the board slightly and slide its antenna end (the end opposite the RJ45 socket) under the two small lips on the case end wall. Then press the RJ45 end down until the two small clips snap over the board edge. To remove it, push both clips back toward the RJ45 end and lift. The clips are designed for a standard 1.6mm board. They are thin, so print this case in PETG or PLA rather than brittle resin. The PCB standoff is kept, so you can still add the M2 pan head screw if you want.
 
-This variant has not yet been test-printed.
+::: warning Not yet test-printed
+The screwless design has not yet been test-printed. Please share your results if you try it.
 :::
 
 ## Wall Mounting
