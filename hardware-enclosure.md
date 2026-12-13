@@ -157,10 +157,12 @@ if (typeof window !== 'undefined') {
 
 ## Downloads
 
-Each design needs its **case and its matching lid**. Most people should choose the **screw design**.
+Each design needs its **case and its matching lid**. Most people should choose the **screw design**. The Bambu Studio 3MF files contain both parts in print orientation, with the case assigned white and the lid orange. They do not include printer or print-process settings; select your printer and profile in Bambu Studio before slicing. You can change the colours or filament assignments there.
 
 | File | Description |
 |------|-------------|
+| <a href="/downloads/espa-enclosure-long-bambu.3mf" download>espa-enclosure-long-bambu.3mf</a> | **Bambu Studio project — screw design (recommended).** Case and lid as separate parts, assigned to white and orange filaments. |
+| <a href="/downloads/espa-enclosure-long-clip-bambu.3mf" download>espa-enclosure-long-clip-bambu.3mf</a> | **Bambu Studio project — screwless design (experimental).** Case and lid as separate parts, assigned to white and orange filaments. |
 | <a href="/downloads/espa-case-long.stl" download>espa-case-long.stl</a> | **Case — screw design (recommended).** Four corner posts with pilot holes for the lid screws, and a standoff for the PCB screw. |
 | <a href="/downloads/espa-lid-long.stl" download>espa-lid-long.stl</a> | **Lid — screw design (recommended).** Fixed with four M2 countersunk screws. |
 | <a href="/downloads/espa-case-long-clip.stl" download>espa-case-long-clip.stl</a> | **Case — screwless design (experimental).** Same body as the screw case, plus a rim notch and latch recess for the clip-on lid, and lips and snap clips that hold the PCB without a screw. The screw lid also fits it. |
@@ -175,7 +177,7 @@ Choose the **screw design** unless you specifically want a tool-free enclosure. 
 * **Material:** PETG or ASA recommended for heat resistance, as the enclosure will be located near your spa pool equipment. PLA may warp over time in warm environments.
 * **Layer height:** 0.2mm works well for a balance of speed and quality.
 * **Infill:** 15–20% is sufficient for structural integrity.
-* **Orientation:** Print the case open side up, and flip the lid so its flat top sits on the build plate. The lid files are saved in assembled orientation, so the lid will load the wrong way up until you flip it.
+* **Orientation:** Print the case open side up, and flip the lid so its flat top sits on the build plate. The STL lid files are saved in assembled orientation, so they will load the wrong way up until you flip them. The Bambu Studio 3MF files have both parts in print orientation already.
 * **Supports:** Not required in this orientation. The undersides of the case rim and the lid's drip lip are angled at 45° so they print cleanly without supports.
 
 ## Assembly
