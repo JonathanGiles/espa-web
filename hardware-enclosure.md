@@ -20,7 +20,7 @@ There are two designs. They share the same case body, water-resistant drip-lip l
 |---|---|---|
 | **Status** | Recommended, proven | Experimental, not yet test-printed |
 | **Lid** | Four M2 countersunk screws | Clips on: hooks at one end, snap latch at the other |
-| **PCB** | One M2 pan head screw | Snaps in under two lips and two clips |
+| **PCB** | One M2 pan head screw | Slides under two lips, held down by the lid (no flexing parts) |
 | **Tools needed** | Screwdriver | None |
 | **Screws optional?** | — | Yes: it keeps every screw hole, so you can still screw the lid and PCB down |
 
@@ -152,7 +152,7 @@ For the PCB, use a **pan head** screw and do **not** exceed **5mm** length. A pa
 The screwless design has not yet been test-printed. Please share your results if you try it.
 :::
 
-The lid clips on and the PCB snaps into place, so the only screws you need are for wall mounting. Every screw hole from the screw design is kept, so you can still screw the lid and PCB down if you prefer, using the same screws listed under [Screw Design](#screw-design).
+The lid clips on and the PCB drops into place, so the only screws you need are for wall mounting. The PCB mount has no flexing parts, so it works the same whether you print in PLA or PETG at home or order a resin print. Every screw hole from the screw design is kept, so you can still screw the lid and PCB down if you prefer, using the same screws listed under [Screw Design](#screw-design).
 
 <div class="enclosure-gallery">
   <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-assembled.jpg', 'Assembled')">
@@ -167,9 +167,17 @@ The lid clips on and the PCB snaps into place, so the only screws you need are f
     <img src="/images/enclosure/screwless-latch.jpg" alt="Close-up of the clip-on lid snap latch at the cable end" loading="lazy" />
     <div class="caption">Lid latch (cable end)</div>
   </div>
-  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-pcb-clips.jpg', 'PCB lips and snap clips')">
-    <img src="/images/enclosure/screwless-pcb-clips.jpg" alt="Inside the screwless case, showing the end-wall lips and snap clips that hold the PCB" loading="lazy" />
-    <div class="caption">PCB lips and snap clips</div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-pcb-mount.jpg', 'PCB in the case')">
+    <img src="/images/enclosure/screwless-pcb-mount.jpg" alt="eSpa Mini PCB seated in the screwless case" loading="lazy" />
+    <div class="caption">PCB in the case</div>
+  </div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-pcb-seat.jpg', 'PCB lips and stop rib')">
+    <img src="/images/enclosure/screwless-pcb-seat.jpg" alt="Inside the empty screwless case, showing the two end-wall lips and the stop rib that locate the PCB" loading="lazy" />
+    <div class="caption">PCB lips and stop rib</div>
+  </div>
+  <div class="thumb" onclick="openLightbox('/images/enclosure/screwless-lid-pads.jpg', 'Lid underside')">
+    <img src="/images/enclosure/screwless-lid-pads.jpg" alt="Underside of the clip-on lid, showing the latch, hooks and the two pads that sit above the RJ45 socket" loading="lazy" />
+    <div class="caption">Lid underside</div>
   </div>
 </div>
 
@@ -177,16 +185,15 @@ The lid clips on and the PCB snaps into place, so the only screws you need are f
 
 | File | Description |
 |------|-------------|
-| <a href="/downloads/espa-enclosure-long-clip-bambu.3mf" download>espa-enclosure-long-clip-bambu.3mf</a> | **Bambu Studio project.** Case and lid in print orientation, assigned to white and orange filaments. Select your printer and print profile before slicing. |
-| <a href="/downloads/espa-case-long-clip.stl" download>espa-case-long-clip.stl</a> | **Case.** Adds a rim notch and latch recess for the clip-on lid, and lips and snap clips that hold the PCB. Also accepts the screw-design lid. |
-| <a href="/downloads/espa-lid-long-clip.stl" download>espa-lid-long-clip.stl</a> | **Lid.** Hooks under the rim at the antenna end and snaps closed at the cable end. Flip it before printing (see [Printing](#printing-recommendations)). |
+| <a href="/downloads/espa-case-long-clip.stl" download>espa-case-long-clip.stl</a> | **Case.** Adds a rim notch and latch recess for the clip-on lid, two 45° lips that hold the antenna end of the PCB, and a stop rib at the RJ45 end. Also accepts the screw-design lid. |
+| <a href="/downloads/espa-lid-long-clip.stl" download>espa-lid-long-clip.stl</a> | **Lid.** Hooks under the rim at the antenna end and snaps closed at the cable end. Two small pads sit just above the RJ45 socket to stop the PCB lifting. Flip it before printing (see [Printing](#printing-recommendations)). |
 
 ### Assembly
 
-* **PCB:** tilt the board slightly and slide its antenna end (the end opposite the RJ45 socket) under the two small lips on the case end wall. Then press the RJ45 end down until the two small clips snap over the board edge. To remove it, push both clips back toward the RJ45 end and lift. The clips are designed for a standard 1.6mm board.
+* **PCB:** tilt the board slightly and slide its antenna end (the end opposite the RJ45 socket) under the two small lips on the case end wall, then lower the RJ45 end onto its support in front of the stop rib. Nothing needs to snap or flex. The board is loose until the lid goes on; the lid's two pads then stop it lifting. To remove it, take off the lid, lift the RJ45 end and slide the board out from under the lips. The lips are sized for a standard 1.6mm board. For a completely rattle-free fit, you can also add the optional M2 PCB screw.
 * **Lid:** tilt the lid, hook the antenna end (the end opposite the cable) under the case rim, then press the cable end down until the latch clicks into place. To remove it, pull the small lip at the bottom of the latch arm outward and lift that end.
 * **Mounting orientation:** mount the enclosure with the cable end pointing down. The latch is then at the bottom, where its slots face downward, and the top seam stays covered by the unbroken drip lip.
-* **Material:** the PCB clips are thin, so print this case in PETG or PLA rather than brittle resin. The lid latch flexes only slightly, so any of these materials works for the lid.
+* **Material:** the case and PCB mount are rigid, so they suit PLA, PETG or resin. The lid's latch and hooks do flex slightly each time you open it; if you order the lid in brittle resin, consider using the four optional lid screws instead of relying on the latch.
 
 ## Printing Recommendations
 
