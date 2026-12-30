@@ -1,13 +1,13 @@
 ---
-title: Buy the eSpa Mini v2.1 - Pre-Assembled Spa Automation Board
-description: Buy a pre-assembled eSpa Mini v2.1 board for compatible spa pools. ESP32-C6 controller with 2.4GHz WiFi and local MQTT integration for Home Assistant and OpenHAB. Ships worldwide.
+title: Buy the eSpa Mini v2.2 - Pre-Assembled Spa Automation Board
+description: Buy a pre-assembled eSpa Mini v2.2 board for compatible spa pools. ESP32-C6 controller with 2.4GHz WiFi and local MQTT integration for Home Assistant and OpenHAB. Ships worldwide.
 head:
   - - meta
     - property: og:title
-      content: Buy the eSpa Mini v2.1 - Pre-Assembled Spa Automation Board
+      content: Buy the eSpa Mini v2.2 - Pre-Assembled Spa Automation Board
   - - meta
     - property: og:description
-      content: Buy a pre-assembled eSpa Mini v2.1 board for compatible spa pools. ESP32-C6 controller with 2.4GHz WiFi and local MQTT integration for Home Assistant and OpenHAB. Ships worldwide.
+      content: Buy a pre-assembled eSpa Mini v2.2 board for compatible spa pools. ESP32-C6 controller with 2.4GHz WiFi and local MQTT integration for Home Assistant and OpenHAB. Ships worldwide.
 ---
 
 # Buying a Pre-Built PCB
@@ -29,13 +29,13 @@ Finally, note that these PCBs are not intended to be a money-making enterprise �
 You can buy the eSpa Mini from the [online store](https://store.jonathangiles.net/product/espa-mini/). It ships worldwide.
 :::
 
-The [eSpa Mini v2.1](https://store.jonathangiles.net/product/espa-mini/) runs the eSpa [firmware](/firmware) and connects to [certain spa pools](/compatibility). The eSpa allows for you to control and monitor the operation of your spa pool, and integrate it into home automation software such as Home Assistant and OpenHAB by making use of the MQTT broker support in the firmware.
+The [eSpa Mini v2.2](https://store.jonathangiles.net/product/espa-mini/) runs the eSpa [firmware](/firmware) and connects to [certain spa pools](/compatibility). The eSpa allows for you to control and monitor the operation of your spa pool, and integrate it into home automation software such as Home Assistant and OpenHAB by making use of the MQTT broker support in the firmware.
 
 Note: There is no cloud service offered with eSpa or the firmware that it runs – everything is local to your home network, and you are required to set up integration with the device by integrating it with an MQTT broker running on your network.
 
 ## Features
 
-Meet the **eSpa Mini v2.1** 🎉 – a compact, pre-assembled board that brings your [compatible spa pool](/compatibility) into your smart home. Plug it in, connect it to your 2.4GHz WiFi and MQTT broker, and control your spa from Home Assistant, OpenHAB, or anything that speaks MQTT. See [Getting Started](/getting-started) for setup.
+Meet the **eSpa Mini v2.2** 🎉 – a compact, pre-assembled board that brings your [compatible spa pool](/compatibility) into your smart home. Plug it in, connect it to your 2.4GHz WiFi and MQTT broker, and control your spa from Home Assistant, OpenHAB, or anything that speaks MQTT. See [Getting Started](/getting-started) for setup.
 
 **What's included:** one assembled eSpa Mini board, pre-flashed with the eSpa firmware. A 3D printed enclosure and an RJ-45 cable are available as optional extras when ordering.
 
@@ -65,8 +65,7 @@ These measures reduce risk, but cannot guarantee protection against damage to th
 
 * 🔁 **USB-C** for flashing firmware and viewing logs – no special programmer needed.
 * 🌈 **RGB status LED** for the firmware to use, plus a red power LED.
-* 🔘 **Reset button** and a **user button** for the firmware to use.
-* 🆘 **BOOT test pad** to recover a board that won't flash.
+* 🔘 **Reset and Boot buttons** – Boot recovers a board that won't flash, and the firmware can also use it as a user button once running.
 * 📌 **Two 7-pin headers (14 pins total)** exposing GPIO 1, 2, 3, 6, 7, 11, 15, 22, and 23, plus 3.3V, EN, GND, RX, and TX, for adding your own sensors and gadgets.
 * 📦 **Compact 32 x 51mm board** with a single M2 mounting hole, designed to fit the [3D printable enclosure](/hardware-enclosure).
 
